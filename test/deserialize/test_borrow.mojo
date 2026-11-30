@@ -42,8 +42,8 @@ struct LazyRaw[o: ImmOrigin, kind: RawKind](Deserializable, Movable):
         ), "LazyRaw requires a borrowing deserializer"
         return Self(rebind[Span[Byte, Self.o]](d.raw_bytes[Self.kind]()))
 
-    def as_slice(self) -> StringSlice[Self.o]:
-        return StringSlice(unsafe_from_utf8=self._data)
+    def as_slice(self) -> StringSpan[Self.o]:
+        return StringSpan(unsafe_from_utf8=self._data)
 
     def byte_length(self) -> Int:
         return len(self._data)

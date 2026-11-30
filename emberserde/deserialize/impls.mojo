@@ -377,7 +377,7 @@ __extension Counter(Deserializable):
         while m.has_next():
             try:
                 var k = m.expect_key[Self.V]()
-                result[k^] = m.expect_value[Int]()
+                result[k] = m.expect_value[Int]()
             except e:
                 _prepend_index(e, idx)
                 raise e^
