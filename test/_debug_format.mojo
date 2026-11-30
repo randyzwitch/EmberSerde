@@ -89,7 +89,7 @@ struct DebugStruct[origin: MutOrigin](StructSerState):
     def serialize_field[
         T: AnyType, idx: Int
     ](
-        mut self, field_name: StringSlice, v: Some[AnyType]
+        mut self, field_name: StringSpan, v: Some[AnyType]
     ) raises SerializationError:
         if not self.first:
             self.out[] += ", "
@@ -149,7 +149,7 @@ struct DebugSerializer[origin: MutOrigin](Serializer):
     ](mut self, v: Scalar[dt]) raises SerializationError:
         self.out[] += String(v)
 
-    def serialize_string(mut self, v: StringSlice) raises SerializationError:
+    def serialize_string(mut self, v: StringSpan) raises SerializationError:
         self.out[] += '"'
         self.out[] += v
         self.out[] += '"'
@@ -258,10 +258,10 @@ struct DebugCursor(Movable):
         # code point. Offsets always sit on ASCII delimiters, so the range is
         # valid UTF-8.
         return String(
-            StringSlice(unsafe_from_utf8=self.buf.as_bytes()[start:end])
+            StringSpan(unsafe_from_utf8=self.buf.as_bytes()[start:end])
         )
 
-    def starts_with(self, lit: StringSlice) -> Bool:
+    def starts_with(self, lit: StringSpan) -> Bool:
         var lb = lit.as_bytes()
         if self.pos + lit.byte_length() > self.buf.byte_length():
             return False
@@ -271,7 +271,7 @@ struct DebugCursor(Movable):
                 return False
         return True
 
-    def expect_lit(mut self, lit: StringSlice) raises DeserializationError:
+    def expect_lit(mut self, lit: StringSpan) raises DeserializationError:
         if not self.starts_with(lit):
             raise _de_error(String("expected '") + String(lit) + "'")
         self.pos += lit.byte_length()

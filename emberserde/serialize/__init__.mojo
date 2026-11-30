@@ -100,7 +100,7 @@ trait StructSerState(Deinitable):
     def serialize_field[
         T: AnyType, idx: Int
     ](
-        mut self, field_name: StringSlice, v: Some[AnyType]
+        mut self, field_name: StringSpan, v: Some[AnyType]
     ) raises SerializationError:
         ...
 
@@ -145,7 +145,7 @@ trait Serializer:
 
     # A slice (not owned `String`) so borrowed sources — `StringSlice`,
     # `StaticString`, comptime names — reach the format without allocating.
-    def serialize_string(mut self, v: StringSlice) raises SerializationError:
+    def serialize_string(mut self, v: StringSpan) raises SerializationError:
         unimplemented["serialize_string"]()
 
     def serialize_none(mut self) raises SerializationError:
