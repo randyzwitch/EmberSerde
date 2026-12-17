@@ -23,7 +23,7 @@ package = "pixi publish --path . --target-dir ."
 precommit = { depends-on = ["format", "check_mojo_pins", "test"] }
 
 [dependencies]
-mojo = "==1.2.0"
+mojo = "==1.3.0"
 
 [package]
 name = "emberserde"
@@ -37,13 +37,15 @@ backend = { name = "pixi-build-mojo", version = ">=0.2.6,<0.3" }
 
 # `mojo-compiler` is spelled out again in both sections below because pixi.toml
 # has no variable interpolation. `pixi run check_mojo_pins` fails if either one
-# drifts from the `mojo` spec in [dependencies]. Only these two sections are
-# needed: build-dependencies puts the compiler on PATH for the build script, and
-# run-dependencies is what consumers resolve against (a `.mojoc` is tied to the
-# compiler that produced it). host-dependencies buys nothing for a pure-Mojo
-# library — nothing links against the compiler.
+# drifts from the `mojo` spec in [dependencies]. build-dependencies puts the
+# compiler on PATH for the build script, and run-dependencies is what consumers
+# resolve against (a `.mojoc` is tied to the compiler that produced it).
+# pixi-build-mojo 0.2.10 and later compile with the host environment's Mojo.
+[package.host-dependencies]
+mojo-compiler = "==1.3.0"
+
 [package.build-dependencies]
-mojo-compiler = "==1.2.0"
+mojo-compiler = "==1.3.0"
 
 [package.run-dependencies]
-mojo-compiler = "==1.2.0"
+mojo-compiler = "==1.3.0"
